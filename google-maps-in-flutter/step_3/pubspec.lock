@@ -121,10 +121,10 @@ packages:
     dependency: "direct main"
     description:
       name: google_maps_flutter
-      sha256: fc084ddabc22645bebbe9df51baeec4949e5d14fc37492dce80501863425a82e
+      sha256: a6778cd1024e90a18213d81454ad4dd60f5c28d9f062d965c62debce51f360cb
       url: "https://pub.dev"
     source: hosted
-    version: "2.19.0"
+    version: "2.20.1"
   google_maps_flutter_android:
     dependency: transitive
     description:
@@ -133,14 +133,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.21.0"
-  google_maps_flutter_ios:
+  google_maps_flutter_ios_sdk9:
     dependency: transitive
     description:
-      name: google_maps_flutter_ios
-      sha256: fdfef49c2cb79fb74ca982ba47aa4eeff9847007073a753cd77f74908241ef4e
+      name: google_maps_flutter_ios_sdk9
+      sha256: e8e4c61f813021f344bfce33173872a329c15cba29376ad64d6d0079a364de17
       url: "https://pub.dev"
     source: hosted
-    version: "2.18.7"
+    version: "2.19.1"
   google_maps_flutter_platform_interface:
     dependency: transitive
     description:
