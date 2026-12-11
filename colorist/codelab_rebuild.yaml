@@ -136,7 +136,7 @@ steps:
         rmdir: step_02
       - name: Add Firebase AI Logic dependencies
         path: colorist
-        flutter: pub add firebase_core firebase_ai
+        flutter: pub add firebase_core firebase_app_check firebase_ai
       - name: Add lib/firebase_options.dart
         path: colorist/lib/firebase_options.dart
         replace-contents: |
@@ -165,7 +165,9 @@ steps:
           import 'dart:async';
 
           import 'package:firebase_ai/firebase_ai.dart';
+          import 'package:firebase_app_check/firebase_app_check.dart';
           import 'package:firebase_core/firebase_core.dart';
+          import 'package:flutter/foundation.dart';
           import 'package:riverpod_annotation/riverpod_annotation.dart';
 
           import '../firebase_options.dart';
@@ -173,15 +175,31 @@ steps:
           part 'gemini.g.dart';
 
           @Riverpod(keepAlive: true)
-          Future<FirebaseApp> firebaseApp(Ref ref) =>
-              Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+          Future<FirebaseApp> firebaseApp(Ref ref) async {
+            final app = await Firebase.initializeApp(
+              options: DefaultFirebaseOptions.currentPlatform,
+            );
+            if (kDebugMode) {
+              await FirebaseAppCheck.instance.activate(
+                providerAndroid: const AndroidDebugProvider(),
+                providerApple: const AppleDebugProvider(),
+                providerWeb: WebDebugProvider(),
+              );
+            }
+            return app;
+          }
 
           @Riverpod(keepAlive: true)
           Future<GenerativeModel> geminiModel(Ref ref) async {
             await ref.watch(firebaseAppProvider.future);
 
             final model = FirebaseAI.googleAI().generativeModel(
-              model: 'gemini-2.0-flash',
+              model: 'gemini-4-hydrogen',
+              generationConfig: GenerationConfig(
+                thinkingConfig: ThinkingConfig.withThinkingLevel(
+                  ThinkingLevel.low,
+                ),
+              ),
             );
             return model;
           }
@@ -442,7 +460,7 @@ steps:
         patch-u: |
           --- b/colorist/step_03/lib/providers/gemini.dart
           +++ a/colorist/step_03/lib/providers/gemini.dart
-          @@ -9,6 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
+          @@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
            import 'package:riverpod_annotation/riverpod_annotation.dart';
 
            import '../firebase_options.dart';
@@ -450,14 +468,19 @@ steps:
 
            part 'gemini.g.dart';
 
-          @@ -19,9 +20,11 @@ Future<FirebaseApp> firebaseApp(Ref ref) =>
+          @@ -30,12 +31,14 @@ Future<FirebaseApp> firebaseApp(Ref ref) async {
            @Riverpod(keepAlive: true)
            Future<GenerativeModel> geminiModel(Ref ref) async {
              await ref.watch(firebaseAppProvider.future);
           +  final systemPrompt = await ref.watch(systemPromptProvider.future);
 
              final model = FirebaseAI.googleAI().generativeModel(
-               model: 'gemini-2.0-flash',
+               model: 'gemini-4-hydrogen',
+               generationConfig: GenerationConfig(
+                 thinkingConfig: ThinkingConfig.withThinkingLevel(
+                   ThinkingLevel.low,
+                 ),
+               ),
           +    systemInstruction: Content.system(systemPrompt),
              );
              return model;
@@ -519,7 +542,7 @@ steps:
         patch-u: |
           --- b/colorist/step_04/lib/providers/gemini.dart
           +++ a/colorist/step_04/lib/providers/gemini.dart
-          @@ -9,6 +9,7 @@ import 'package:firebase_core/firebase_core.dart';
+          @@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
            import 'package:riverpod_annotation/riverpod_annotation.dart';
 
            import '../firebase_options.dart';
@@ -527,14 +550,19 @@ steps:
            import 'system_prompt.dart';
 
            part 'gemini.g.dart';
-          @@ -21,10 +22,12 @@ Future<FirebaseApp> firebaseApp(Ref ref) =>
+          @@ -32,6 +33,7 @@ Future<FirebaseApp> firebaseApp(Ref ref) async {
            Future<GenerativeModel> geminiModel(Ref ref) async {
              await ref.watch(firebaseAppProvider.future);
              final systemPrompt = await ref.watch(systemPromptProvider.future);
           +  final geminiTools = ref.watch(geminiToolsProvider);
 
              final model = FirebaseAI.googleAI().generativeModel(
-               model: 'gemini-2.0-flash',
+               model: 'gemini-4-hydrogen',
+               generationConfig: GenerationConfig(
+                 thinkingConfig: ThinkingConfig.withThinkingLevel(
+                   ThinkingLevel.low,
+                 ),
+               ),
                systemInstruction: Content.system(systemPrompt),
           +    tools: geminiTools.tools,
              );
@@ -640,6 +668,7 @@ steps:
           +                  functionCall.name,
           +                  functionCall.args,
           +                ),
+          +                id: functionCall.id,
           +              ),
           +          ]),
           +        );
@@ -856,6 +885,7 @@ steps:
           +                functionCall.name,
           +                functionCall.args,
           +              ),
+          +              id: functionCall.id,
           +            ),
           +        ]),
           +      );
