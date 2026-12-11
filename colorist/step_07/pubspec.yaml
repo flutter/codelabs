@@ -9,6 +9,7 @@ environment:
 dependencies:
   colorist_ui: ^0.9.0
   firebase_ai: ^5.1.0
+  firebase_app_check: ^0.5.2
   firebase_core: ^5.1.0
   flutter:
     sdk: flutter
