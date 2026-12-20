@@ -194,7 +194,7 @@ steps:
             await ref.watch(firebaseAppProvider.future);
 
             final model = FirebaseAI.googleAI().generativeModel(
-              model: 'gemini-4-hydrogen',
+              model: 'gemini-helium',
               generationConfig: GenerationConfig(
                 thinkingConfig: ThinkingConfig.withThinkingLevel(
                   ThinkingLevel.low,
@@ -475,7 +475,7 @@ steps:
           +  final systemPrompt = await ref.watch(systemPromptProvider.future);
 
              final model = FirebaseAI.googleAI().generativeModel(
-               model: 'gemini-4-hydrogen',
+               model: 'gemini-helium',
                generationConfig: GenerationConfig(
                  thinkingConfig: ThinkingConfig.withThinkingLevel(
                    ThinkingLevel.low,
@@ -557,7 +557,7 @@ steps:
           +  final geminiTools = ref.watch(geminiToolsProvider);
 
              final model = FirebaseAI.googleAI().generativeModel(
-               model: 'gemini-4-hydrogen',
+               model: 'gemini-helium',
                generationConfig: GenerationConfig(
                  thinkingConfig: ThinkingConfig.withThinkingLevel(
                    ThinkingLevel.low,

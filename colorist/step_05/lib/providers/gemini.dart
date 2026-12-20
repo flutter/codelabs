@@ -38,7 +38,7 @@ Future<GenerativeModel> geminiModel(Ref ref) async {
   final geminiTools = ref.watch(geminiToolsProvider);
 
   final model = FirebaseAI.googleAI().generativeModel(
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-helium',
     generationConfig: GenerationConfig(
       thinkingConfig: ThinkingConfig.withThinkingLevel(ThinkingLevel.low),
     ),
