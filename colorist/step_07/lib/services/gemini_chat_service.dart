@@ -106,6 +106,7 @@ class GeminiChatService {
                 functionCall.name,
                 functionCall.args,
               ),
+              id: functionCall.id,
             ),
         ]),
       );
