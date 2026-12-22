@@ -31,6 +31,21 @@ jobs:
         with:
           distribution: "zulu" # See https://github.com/actions/setup-java#supported-distributions
           java-version: "17"
+      # The Windows runner image no longer includes unzip, which the pinned
+      # flutter-action needs. Remove this step once flutter-action is v2.24.0+.
+      - name: Provide unzip on Windows
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p "$RUNNER_TEMP/unzip-bin"
+          cat > "$RUNNER_TEMP/unzip-bin/unzip" <<'EOS'
+          #!/bin/bash
+          # Supports only: unzip -q -o <archive> -d <directory>
+          set -eu
+          mkdir -p "$5"
+          "$(cygpath --sysdir)/tar.exe" -xf "$3" -C "$5"
+          EOS
+          chmod +x "$RUNNER_TEMP/unzip-bin/unzip"
+          echo "$RUNNER_TEMP/unzip-bin" >> "$GITHUB_PATH"
       - uses: subosito/flutter-action@e938fdf56512cc96ef2f93601a5a40bde3801046
         with:
           channel: ${{ matrix.flutter_version }}
