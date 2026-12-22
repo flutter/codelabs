@@ -545,10 +545,10 @@ packages:
     dependency: "direct main"
     description:
       name: two_dimensional_scrollables
-      sha256: edca2bc2334d3acc9caafb4a5b3cb7506ed6edf369567b73b4b58d95daf6ff8b
+      sha256: a94fe05efd0608a21916af611ed9dec0f8b04abcdac37eced3386bad2cea9942
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.6"
+    version: "0.5.9"
   typed_data:
     dependency: transitive
     description:
