@@ -205,10 +205,10 @@ packages:
     dependency: "direct main"
     description:
       name: firebase_app_check
-      sha256: "224ace3355e6d1601b4f385cc115f56cca91b75c2b53438ed34d36d8d6d72742"
+      sha256: "7e4287869a4a3c23829bcefb58b09a49545268b2bb9e202cb4ce4688e36f8a7c"
       url: "https://pub.dev"
     source: hosted
-    version: "0.5.2"
+    version: "0.5.3"
   firebase_app_check_platform_interface:
     dependency: transitive
     description:
